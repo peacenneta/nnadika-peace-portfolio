@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peace Nnadika — Data Analytics Coach & Consultant</title>
+
+  <!-- =============================================
+       FONTS: Playfair Display (display) + DM Sans (body)
+       ============================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- =============================================
+       ICONS: Lucide (lightweight SVG icons via CDN)
+       ============================================= -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* =============================================
+       0.  CSS VARIABLES — Edit colours & fonts here
+       ============================================= */
+    :root {
+      --bg-dark:       #05070f;        /* Main background      */
+      --bg-card:       #0c1120;        /* Card background      */
+      --bg-glass:      rgba(12,17,32,0.75); /* Glass card bg   */
+      --accent-cyan:   #00d4ff;        /* Primary accent       */
+      --accent-gold:   #f0b429;        /* Secondary accent     */
+      --accent-glow:   rgba(0,212,255,0.18);
+      --text-primary:  #e8eaf6;        /* Main text            */
+      --text-secondary:#8892a4;        /* Muted text           */
+      --border:        rgba(0,212,255,0.12);
+      --font-display:  'Playfair Display', serif;
+      --font-body:     'DM Sans', sans-serif;
+      --radius:        14px;
+      --transition:    0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* =============================================
+       1.  RESET & BASE
+       ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated noise overlay for texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* =============================================
+       2.  UTILITY CLASSES
+       ============================================= */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .section {
+      padding: 110px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section heading style */
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 56px;
+    }
+
+    .section-title span { color: var(--accent-cyan); }
+
+    /* Horizontal divider accent */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+      border-radius: 2px;
+      margin-top: 16px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; max-width: 100%; }
+
+    /* =============================================
+       3.  NAVIGATION
+       ============================================= */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      background: rgba(5,7,15,0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--accent-cyan); }
+
+    /* Desktop nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent-cyan); }
+
+    /* Hire Me CTA button in nav */
+    .btn-hire {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-hire:hover {
+      background: var(--accent-cyan);
+      color: var(--bg-dark);
+    }
+
+    /* Mobile hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile nav open state */
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: rgba(5,7,15,0.97);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+      gap: 20px;
+    }
+
+    /* =============================================
+       4.  HERO SECTION
+       ============================================= */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Radial glow background effect */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(0,212,255,0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -5%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(240,180,41,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 72px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* Tag above the name */
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      padding: 6px 16px;
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 50px;
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+
+    .hero-tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* Main name heading */
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 6px;
+      animation: fadeSlideUp 0.9s 0.1s ease both;
+    }
+
+    .hero-name .first { color: var(--text-primary); }
+
+    .hero-name .last {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--accent-cyan);
+    }
+
+    /* Role title */
+    .hero-role {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+      animation: fadeSlideUp 1s 0.2s ease both;
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      font-size: 1.025rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      animation: fadeSlideUp 1s 0.3s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 1s 0.4s ease both;
+    }
+
+    /* Primary button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--accent-cyan), #0097b8);
+      color: var(--bg-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 50px;
+      transition: var(--transition);
+      box-shadow: 0 0 32px rgba(0,212,255,0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(0,212,255,0.4);
+    }
+
+    /* Ghost button */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border: 1.5px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 50px;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Hero stats row */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      animation: fadeSlideUp 1s 0.5s ease both;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Photo card */
+    .hero-photo-wrap {
+      position: relative;
+      flex-shrink: 0;
+      animation: fadeSlideUp 1s 0.2s ease both;
+    }
+
+    /* Decorative ring around photo */
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0,212,255,0.25);
+      animation: spin 30s linear infinite;
+    }
+
+    .hero-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      border: 1px dashed rgba(240,180,41,0.15);
+      animation: spin 50s linear infinite reverse;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-photo {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-cyan);
+      box-shadow: 0 0 60px rgba(0,212,255,0.2), 0 0 120px rgba(0,212,255,0.08);
+      position: relative;
+      z-index: 1;
+      /* Placeholder gradient — replace with your actual photo src */
+      background: linear-gradient(135deg, #0c1a2e 0%, #0d2640 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      overflow: hidden;
+    }
+
+    /* =============================================
+       5.  ABOUT SECTION
+       ============================================= */
+    #about { background: var(--bg-card); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 1.01rem;
+      margin-bottom: 18px;
+    }
+
+    .about-text p strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Service cards in about section */
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      cursor: default;
+    }
+
+    .about-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,212,255,0.05));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: var(--accent-cyan);
+    }
+
+    .about-card h4 {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .about-card p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* =============================================
+       6.  SKILLS SECTION
+       ============================================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px 80px;
+    }
+
+    .skill-group h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-item {
+      margin-bottom: 20px;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 0.86rem;
+    }
+
+    .skill-name { font-weight: 500; color: var(--text-primary); }
+    .skill-pct  { font-weight: 600; color: var(--accent-cyan); }
+
+    /* Progress bar track */
+    .skill-bar {
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    /* Progress bar fill — width is set inline */
+    .skill-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+      width: 0%;   /* animated from 0 to actual value */
+      transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* =============================================
+       7.  PROJECTS SECTION
+       ============================================= */
+    #projects { background: var(--bg-card); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 20px 60px rgba(0,212,255,0.12);
+    }
+
+    /* Project thumbnail placeholder */
+    .project-thumb {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Each card gets a different gradient placeholder */
+    .project-card:nth-child(1) .project-thumb { background: linear-gradient(135deg, #0a1628, #0d3a54); }
+    .project-card:nth-child(2) .project-thumb { background: linear-gradient(135deg, #110a1f, #2d1060); }
+    .project-card:nth-child(3) .project-thumb { background: linear-gradient(135deg, #0f1f0a, #1e4a12); }
+    .project-card:nth-child(4) .project-thumb { background: linear-gradient(135deg, #1f1108, #4a2d10); }
+    .project-card:nth-child(5) .project-thumb { background: linear-gradient(135deg, #0a1628, #1a3068); }
+    .project-card:nth-child(6) .project-thumb { background: linear-gradient(135deg, #1a0a10, #4a1028); }
+
+    /* Placeholder icon in thumbnail */
+    .project-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      opacity: 0.8;
+    }
+
+    /* "Replace me" text */
+    .project-placeholder-text {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.06em;
+    }
+
+    .project-body {
+      padding: 22px 22px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .project-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .project-body p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .project-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap var(--transition);
+    }
+
+    .project-link:hover { gap: 10px; }
+
+    /* =============================================
+       8.  TESTIMONIALS / QUOTE BAND
+       ============================================= */
+    #quote-band {
+      background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(240,180,41,0.06));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 0;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--text-primary);
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .quote-text span { color: var(--accent-cyan); }
+
+    .quote-source {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* =============================================
+       9.  CONTACT SECTION
+       ============================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .contact-info p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+
+    /* Contact detail items */
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .contact-detail .icon-wrap {
+      width: 38px;
+      height: 38px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .contact-detail span { color: var(--text-secondary); }
+
+    /* Social icons row */
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(0,212,255,0.06);
+    }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Form fields */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(136,146,164,0.6);
+    }
+
+    textarea { resize: vertical; min-height: 130px; }
+
+    .btn-send {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--accent-cyan), #0097b8);
+      color: var(--bg-dark);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 0 24px rgba(0,212,255,0.2);
+      margin-top: 8px;
+    }
+
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0,212,255,0.35);
+    }
+
+    /* Toast message after form submit */
+    .form-toast {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 18px;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 8px;
+      font-size: 0.87rem;
+      color: var(--accent-cyan);
+      text-align: center;
+    }
+
+    /* =============================================
+       10.  FOOTER
+       ============================================= */
+    footer {
+      padding: 48px 0 32px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    footer .logo span { color: var(--accent-cyan); }
+
+    footer p {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    /* =============================================
+       11.  SCROLL-TRIGGERED FADE IN ANIMATION
+       ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* =============================================
+       12.  BACK-TO-TOP BUTTON
+       ============================================= */
+    #back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-dark);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 50;
+      box-shadow: 0 0 20px rgba(0,212,255,0.4);
+      border: none;
+    }
+
+    #back-top.show { opacity: 1; pointer-events: all; }
+    #back-top:hover { transform: translateY(-3px); }
+
+    /* =============================================
+       13.  RESPONSIVE — TABLET
+       ============================================= */
+    @media (max-width: 960px) {
+      .hero-inner      { grid-template-columns: 1fr; gap: 48px; }
+      .hero-photo-wrap { order: -1; justify-self: center; }
+      .hero-photo      { width: 220px; height: 220px; font-size: 3rem; }
+      .about-grid      { grid-template-columns: 1fr; gap: 40px; }
+      .skills-grid     { grid-template-columns: 1fr; gap: 40px; }
+      .projects-grid   { grid-template-columns: 1fr 1fr; }
+      .contact-grid    { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* =============================================
+       14.  RESPONSIVE — MOBILE
+       ============================================= */
+    @media (max-width: 640px) {
+      .section { padding: 72px 0; }
+      .nav-links { display: none; } /* shown via .open class */
+      .hamburger { display: flex; }
+      .btn-hire  { display: none; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .form-row  { grid-template-columns: 1fr; }
+      .about-cards { grid-template-columns: 1fr; }
+      .contact-form { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVIGATION
+       ============================================= -->
+  <nav id="navbar">
+    <div class="nav-logo">Peace<span>.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn-hire">Hire Me</a></li>
+    </ul>
+    <!-- Hamburger icon for mobile -->
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- =============================================
+       HERO SECTION
+       ============================================= -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: Text content -->
+        <div class="hero-text">
+          <div class="hero-tag">
+            <span class="dot"></span>
+            Available for consulting
+          </div>
+
+          <!-- ✏️ EDIT: Change the name here -->
+          <h1 class="hero-name">
+            <span class="first">Peace </span><br>
+            <span class="last">Nnadika</span>
+          </h1>
+
+          <!-- ✏️ EDIT: Change the role here -->
+          <p class="hero-role">
+            Data Analytics Coach &nbsp;·&nbsp; Lead Instructor @ SharaShell &nbsp;·&nbsp; Business Consultant
+          </p>
+
+          <!-- ✏️ EDIT: Short bio summary -->
+          <p class="hero-desc">
+            Transforming raw data into business strategy. I help individuals and organisations
+            unlock the full power of their data through coaching, training, and hands-on consulting.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">
+              <i data-lucide="layout-grid" style="width:16px;height:16px;"></i>
+              View My Work
+            </a>
+            <a href="#contact" class="btn-ghost">
+              <i data-lucide="send" style="width:16px;height:16px;"></i>
+              Let's Connect
+            </a>
+          </div>
+
+          <!-- ✏️ EDIT: Update these numbers to reflect your achievements -->
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">5+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div>
+              <div class="stat-num">200+</div>
+              <div class="stat-label">Students Trained</div>
+            </div>
+            <div>
+              <div class="stat-num">30+</div>
+              <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div>
+              <div class="stat-num">15+</div>
+              <div class="stat-label">Business Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Photo -->
+        <div class="hero-photo-wrap">
+          <!--
+            ✏️ HOW TO ADD YOUR PHOTO:
+            1. Save your photo (e.g. peace.jpg) in the same folder as this file.
+            2. Replace the <div> below with:
+               <img src="peace.jpg" alt="Peace Nnadika" class="hero-photo" />
+            3. Delete everything inside the current <div> (the initials "PN").
+          -->
+          <div class="hero-photo">PN</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       ABOUT SECTION
+       ============================================= -->
+  <section id="about" class="section">
+    <div class="container">
+      <span class="section-label reveal">About Me</span>
+      <h2 class="section-title reveal">Turning Data into<br><span>Decisions & Growth</span></h2>
+
+      <div class="about-grid">
+        <!-- ✏️ EDIT: Update the bio paragraphs below -->
+        <div class="about-text reveal">
+          <p>
+            I'm <strong>Nnadika Nnetachukwu Peace</strong>, a passionate Data Analytics Coach, 
+            Lead Instructor at <strong>SharaShell</strong>, and Business Development Consultant. 
+            Based in Port Harcourt, Nigeria, I bridge the gap between raw data and strategic action.
+          </p>
+          <p>
+            With expertise spanning data analysis, business intelligence, and workforce development, 
+            I have trained hundreds of professionals to confidently navigate the data landscape — 
+            from foundational concepts to advanced tools and dashboards.
+          </p>
+          <p>
+            Beyond the classroom, I partner with businesses as a <strong>Data & Business Development Consultant</strong>, 
+            helping organisations leverage data for competitive advantage, operational efficiency, and 
+            sustainable growth across sectors.
+          </p>
+          <p>
+            My mission is simple: <strong>make data accessible, actionable, and impactful</strong> — 
+            for every individual and every business I work with.
+          </p>
+        </div>
+
+        <!-- Service highlight cards -->
+        <div class="about-cards">
+          <!-- ✏️ EDIT: You can change the card titles, descriptions & icons -->
+          <div class="about-card reveal">
+            <div class="card-icon">
+              <i data-lucide="graduation-cap" style="width:20px;height:20px;"></i>
+            </div>
+            <h4>Data Analytics Coaching</h4>
+            <p>One-on-one and group coaching to build real-world data skills fast.</p>
+          </div>
+
+          <div class="about-card reveal">
+            <div class="card-icon">
+              <i data-lucide="monitor" style="width:20px;height:20px;"></i>
+            </div>
+            <h4>Lead Instruction</h4>
+            <p>Curriculum design & delivery at SharaShell — industry-relevant programs.</p>
+          </div>
+
+          <div class="about-card reveal">
+            <div class="card-icon">
+              <i data-lucide="bar-chart-2" style="width:20px;height:20px;"></i>
+            </div>
+            <h4>Business Intelligence</h4>
+            <p>Dashboards, reporting systems, and data strategy for growing businesses.</p>
+          </div>
+
+          <div class="about-card reveal">
+            <div class="card-icon">
+              <i data-lucide="briefcase" style="width:20px;height:20px;"></i>
+            </div>
+            <h4>Business Development</h4>
+            <p>Data-driven consulting to unlock growth opportunities and efficiency.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SKILLS SECTION
+       ============================================= -->
+  <section id="skills" class="section">
+    <div class="container">
+      <span class="section-label reveal">Expertise</span>
+      <h2 class="section-title reveal">Skills &amp; <span>Proficiency</span></h2>
+
+      <!--
+        ✏️ HOW TO EDIT SKILLS:
+        - Change the text inside .skill-name
+        - Change the number in .skill-pct (e.g. 90%)
+        - Change style="--pct:90%" on .skill-fill to match (e.g. --pct:90%)
+      -->
+      <div class="skills-grid">
+
+        <!-- Column 1: Data & Analytics Tools -->
+        <div class="skill-group reveal">
+          <h3>Data &amp; Analytics Tools</h3>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Microsoft Excel &amp; Power Query</span>
+              <span class="skill-pct">95%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:95%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Power BI</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:92%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">SQL</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:85%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Python (Pandas / NumPy)</span>
+              <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:75%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Tableau</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:80%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Business & Soft Skills -->
+        <div class="skill-group reveal">
+          <h3>Business &amp; Consulting</h3>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Business Development Strategy</span>
+              <span class="skill-pct">93%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:93%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Data Storytelling</span>
+              <span class="skill-pct">97%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:97%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Curriculum Design &amp; Training</span>
+              <span class="skill-pct">96%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:96%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Project Management</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:88%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Public Speaking &amp; Coaching</span>
+              <span class="skill-pct">94%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="--pct:94%"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /skills-grid -->
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       PROJECTS SECTION
+       ============================================= -->
+  <section id="projects" class="section">
+    <div class="container">
+      <span class="section-label reveal">Portfolio</span>
+      <h2 class="section-title reveal">Featured <span>Projects</span></h2>
+
+      <!--
+        ✏️ HOW TO ADD YOUR PROJECTS:
+        For each card, change:
+          - .project-tag      → category (e.g. "Dashboard · Power BI")
+          - h3                → project title
+          - p                 → short description
+          - href on .project-link → link to live project or PDF
+        To add a real screenshot:
+          - Replace the .project-thumb div contents with an <img> tag
+      -->
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-icon">
+              <i data-lucide="bar-chart-2" style="width:28px;height:28px;"></i>
+            </div>
+            <span class="project-placeholder-text">Add screenshot here</span>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Dashboard · Power BI</span>
+            <h3>Sales Performance Dashboard</h3>
+            <p>Interactive Power BI dashboard tracking KPIs, regional performance, and revenue trends for a retail client.</p>
+            <a href="#" class="project-link">View Project <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-icon">
+              <i data-lucide="users" style="width:28px;height:28px;"></i>
+            </div>
+            <span class="project-placeholder-text">Add screenshot here</span>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Training Programme · SharaShell</span>
+            <h3>Data Analytics Bootcamp</h3>
+            <p>Designed and delivered a 12-week intensive programme covering Excel, SQL, Power BI, and storytelling with data.</p>
+            <a href="#" class="project-link">View Details <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-icon">
+              <i data-lucide="trending-up" style="width:28px;height:28px;"></i>
+            </div>
+            <span class="project-placeholder-text">Add screenshot here</span>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Consulting · Business Development</span>
+            <h3>Market Expansion Analysis</h3>
+            <p>Delivered data-driven market entry strategy for an FMCG company targeting 3 new Nigerian states.</p>
+            <a href="#" class="project-link">Read Case Study <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-icon">
+              <i data-lucide="database" style="width:28px;height:28px;"></i>
+            </div>
+            <span class="project-placeholder-text">Add screenshot here</span>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Data Cleaning · SQL &amp; Excel</span>
+            <h3>HR Data Audit & Reporting</h3>
+            <p>Cleaned, restructured, and automated HR reporting for a 500-person organisation, reducing reporting time by 60%.</p>
+            <a href="#" class="project-link">View Project <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-icon">
+              <i data-lucide="pie-chart" style="width:28px;height:28px;"></i>
+            </div>
+            <span class="project-placeholder-text">Add screenshot here</span>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Analytics · Python</span>
+            <h3>Customer Churn Prediction</h3>
+            <p>Built a predictive model using Python to identify at-risk customers for a fintech client, improving retention by 22%.</p>
+            <a href="#" class="project-link">View Project <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Project 6 — Add your own -->
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #0c1a2e, #1a2c4e);">
+            <div class="project-icon">
+              <i data-lucide="plus" style="width:28px;height:28px;"></i>
+            </div>
+            <span class="project-placeholder-text">Your next project</span>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Your Category Here</span>
+            <h3>Your Next Project</h3>
+            <p>✏️ Replace this card with your own project. Add a title, description, screenshot, and link.</p>
+            <a href="#contact" class="project-link">Add Project <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+
+      </div><!-- /projects-grid -->
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       QUOTE BAND
+       ============================================= -->
+  <div id="quote-band">
+    <div class="container">
+      <!-- ✏️ EDIT: Change this to your favourite data quote or personal motto -->
+      <p class="quote-text reveal">
+        "Without data you're just another person <span>with an opinion</span> —
+        I turn that opinion into strategy."
+      </p>
+      <p class="quote-source reveal">— Peace Nnadika, Data Analytics Coach</p>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       CONTACT SECTION
+       ============================================= -->
+  <section id="contact" class="section">
+    <div class="container">
+      <span class="section-label reveal">Get In Touch</span>
+      <h2 class="section-title reveal">Let's Work <span>Together</span></h2>
+
+      <div class="contact-grid">
+
+        <!-- Left: contact info -->
+        <div class="contact-info reveal">
+          <p>
+            Whether you're looking for a data coach, a training partner, or a consultant to help
+            your business make smarter decisions — I'd love to hear from you.
+          </p>
+
+          <!-- ✏️ EDIT: Add your real email, phone and location -->
+          <div class="contact-detail">
+            <div class="icon-wrap">
+              <i data-lucide="mail" style="width:18px;height:18px;"></i>
+            </div>
+            <span>yourname@email.com</span>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon-wrap">
+              <i data-lucide="phone" style="width:18px;height:18px;"></i>
+            </div>
+            <span>+234 000 000 0000</span>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon-wrap">
+              <i data-lucide="map-pin" style="width:18px;height:18px;"></i>
+            </div>
+            <span>Port Harcourt, Rivers State, Nigeria</span>
+          </div>
+
+          <!-- Social links -->
+          <div class="social-row">
+            <!-- ✏️ EDIT: Replace # with your actual social media URLs -->
+            <a href="https://www.linkedin.com/in/nnadika-nnetachukwu-peace-385918396/" target="_blank" class="social-btn" title="LinkedIn">
+              <i data-lucide="linkedin" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#" target="_blank" class="social-btn" title="Twitter / X">
+              <i data-lucide="twitter" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#" target="_blank" class="social-btn" title="Instagram">
+              <i data-lucide="instagram" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#" target="_blank" class="social-btn" title="GitHub">
+              <i data-lucide="github" style="width:18px;height:18px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: contact form -->
+        <div class="contact-form reveal">
+          <form id="contactForm" novalidate>
+
+            <div class="form-row">
+              <!-- ✏️ These fields can be renamed by changing the <label> text -->
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">What can I help you with?</label>
+              <select id="subject" name="subject">
+                <option value="">— Select a topic —</option>
+                <option>1-on-1 Data Coaching</option>
+                <option>Team / Corporate Training</option>
+                <option>Business Development Consulting</option>
+                <option>Speaking Engagement</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me a bit about what you need..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-send">
+              <i data-lucide="send" style="width:16px;height:16px;"></i>
+              Send Message
+            </button>
+
+            <!-- Shown after successful submit -->
+            <div class="form-toast" id="formToast">
+              ✅ Thanks! Your message has been sent. I'll be in touch soon.
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer>
+    <div class="container">
+      <div class="logo">Peace<span>.</span></div>
+      <!-- ✏️ EDIT: Update the year if needed -->
+      <p>© 2025 Nnadika Nnetachukwu Peace. All rights reserved.</p>
+      <p style="margin-top:6px;">Data Analytics Coach · Lead Instructor @ SharaShell · Business Consultant</p>
+    </div>
+  </footer>
+
+
+  <!-- Back to top button -->
+  <button id="back-top" aria-label="Back to top">
+    <i data-lucide="chevron-up" style="width:20px;height:20px;"></i>
+  </button>
+
+
+  <!-- =============================================
+       JAVASCRIPT
+       ============================================= -->
+  <script>
+    // --- 1. Initialise Lucide icons ---
+    lucide.createIcons();
+
+    // --- 2. Mobile hamburger menu toggle ---
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close menu when a link is clicked (on mobile)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // --- 3. Scroll-reveal animation ---
+    // Watches every element with class "reveal" and adds "visible" when on screen
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger the animations slightly so they don't all fire at once
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target); // only animate once
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // --- 4. Skill bar animation ---
+    // Animates progress bars from 0 to their target width when they scroll into view
+    const skillFills = document.querySelectorAll('.skill-fill');
+
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target;
+          // Get the target percentage from the CSS variable we set inline
+          const pct = getComputedStyle(fill).getPropertyValue('--pct').trim();
+          fill.style.width = pct;
+          skillObserver.unobserve(fill);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    skillFills.forEach(fill => skillObserver.observe(fill));
+
+    // --- 5. Back-to-top button visibility ---
+    const backTop = document.getElementById('back-top');
+
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('show', window.scrollY > 400);
+    });
+
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- 6. Contact form — simple validation & toast message ---
+    // NOTE: This form does NOT actually send emails by itself.
+    // To make it send emails, connect it to a service like Formspree, EmailJS, or Netlify Forms.
+    // Instructions: https://formspree.io (free tier available)
+    const form      = document.getElementById('contactForm');
+    const formToast = document.getElementById('formToast');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // Prevent page reload
+
+      // Basic validation check
+      const name  = form.firstName.value.trim();
+      const email = form.email.value.trim();
+      const msg   = form.message.value.trim();
+
+      if (!name || !email || !msg) {
+        alert('Please fill in your name, email, and message.');
+        return;
+      }
+
+      // Show success message
+      formToast.style.display = 'block';
+      form.reset();
+
+      // Hide the toast after 5 seconds
+      setTimeout(() => { formToast.style.display = 'none'; }, 5000);
+    });
+  </script>
+
+</body>
+</html>
